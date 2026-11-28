@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamanna Pandey - Portfolio</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #222222;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #4a148c;
+            color: #ffffff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.3rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #e1bee7;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4rem 8%;
+            gap: 2rem;
+        }
+
+        .hero-text h2 {
+            font-size: 2.5rem;
+            color: #222222;
+        }
+
+        @keyframes colorPulse {
+            0% { color: #e65100; transform: scale(1); }
+            50% { color: #ff7043; transform: scale(1.02); }
+            100% { color: #e65100; transform: scale(1); }
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            color: #e65100;
+            animation: colorPulse 3s infinite ease-in-out;
+        }
+
+        .hero-text p {
+            color: #555555;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .hero-avatar {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
+        }
+
+        section {
+            padding: 2.5rem 8%;
+        }
+
+        section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #222222;
+        }
+
+        #about p {
+            font-size: 0.9rem;
+            color: #444444;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+        }
+
+        .skill-card {
+            background-color: #4a148c;
+            color: #ffffff;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 6px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            background-color: #2e0854;
+        }
+
+        .skill-card h4 {
+            font-size: 1rem;
+        }
+
+        .skill-card p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: scale(1.02);
+        }
+
+        .project-card h4 {
+            margin-bottom: 0.4rem;
+            font-size: 1rem;
+        }
+
+        .project-card p {
+            font-size: 0.85rem;
+            color: #666666;
+        }
+
+        .contact-box {
+            background-color: #ffffff;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #dddddd;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-box label {
+            display: block;
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            margin-bottom: 0.2rem;
+            color: #333333;
+        }
+
+        .contact-box input,
+        .contact-box textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #4a148c;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .contact-box button {
+            width: 100%;
+            background-color: #4a148c;
+            color: #ffffff;
+            border: none;
+            padding: 0.6rem;
+            margin-top: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-box button:hover {
+            background-color: #2e0854;
+        }
+
+        footer {
+            background-color: #4a148c;
+            color: #ffffff;
+            text-align: center;
+            padding: 0.8rem;
+            font-size: 0.8rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 2.5rem 5%;
+            }
+
+            .hero-text h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>My Portfolio</h1>
+        <nav>
+            <a href="about.html">About</a>
+            <a href="skill.html">Skills</a>
+            <a href="project.html">Projects</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-text">
+            <h2>Hi, I am</h2>
+            <h1>Full Stack Developer</h1>
+            <p>Building modern web applications with MERN stack.</p>
+        </div>
+        <div class="hero-avatar">
+            <svg width="220" height="220" viewBox="0 0 150 150">
+                <circle cx="75" cy="75" r="75" fill="#e1bee7"/>
+                <path d="M 35 135 C 35 105, 115 105, 115 135" fill="#4a148c"/>
+                <polygon points="65,105 85,105 75,130" fill="#ffffff"/>
+                <polygon points="72,108 78,108 76,125 74,125" fill="#c0392b"/>
+                <rect x="68" y="90" width="14" height="20" fill="#f5cba7"/>
+                <ellipse cx="75" cy="68" rx="22" ry="26" fill="#fdebd0"/>
+                <path d="M 53 62 C 53 35, 97 35, 97 62 C 92 48, 58 48, 53 62 Z" fill="#2c3e50"/>
+            </svg>
+        </div>
+    </div>
+
+    <section id="about">
+        <h3>About Me</h3>
+        <p>Hello! My name is Tamanna Pandey, and I am currently learning web development. This is my first portfolio website where I showcase my passion for creating interactive and responsive web pages. I am a student at KR Mangalam University, pursuing a B.Tech degree, and I am deeply interested in technology and coding. I love exploring new skills every day, and I always aim to improve my knowledge in the field of web development. With a hardworking and consistent mindset, I am determined to grow as a developer and build creative projects that make a real impact.</p>
+    </section>
+
+    <section id="skills">
+        <h3>My Skills</h3>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h4>HTML</h4>
+                <p>Beginner</p>
+            </div>
+            <div class="skill-card">
+                <h4>CSS</h4>
+                <p>Beginner</p>
+            </div>
+            <div class="skill-card">
+                <h4>JavaScript</h4>
+                <p>Learning</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h3>My Projects</h3>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h4>Project 1</h4>
+                <p>A simple HTML & CSS webpage.</p>
+            </div>
+            <div class="project-card">
+                <h4>Project 2</h4>
+                <p>Another awesome mini project.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h3>Contact Me</h3>
+        <div class="contact-box">
+            <form>
+                <label for="name">Name:</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label for="message">Message:</label>
+                <textarea id="message" rows="3" placeholder="Write your message"></textarea>
+
+                <button type="submit">Send</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        2026 Tamanna Pandey. All rights reserved.
+    </footer>
+
+</body>
+</html
